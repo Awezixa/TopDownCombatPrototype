@@ -6,16 +6,28 @@ public interface IDamageable
     void TakeDamage(float amount);
 }
 
+public interface IDamageBlocker //for characters/ enemies which can block damage from certain directions 
+{
+    bool Blocks(Vector2 sourcePosition);
+}
+
+
 // Shared health system for player and enemies
 public class Health : MonoBehaviour, IDamageable
 {
     public float Max { get; private set; }
     public float Current { get; private set; }
     public float execute => Max > 0f ? Current / Max : 0f;
-    public bool Invincible;   // for cheat for player
+    public bool Invincible;   // cheat for player
 
     public event Action<float> Damaged;
+    public event Action Blocked;
     public event Action Died;
+
+    private IDamageBlocker blocker;
+
+    private void Awake() => blocker = GetComponent<IDamageBlocker>();
+    public void TakeDamage(float amount) => ApplyDamage(amount);
 
     public void Init(float max)
     {
@@ -23,9 +35,21 @@ public class Health : MonoBehaviour, IDamageable
         Current = max;
     }
 
-    public void TakeDamage(float amount)
+    // Directional damage.Returns false if it was blocked
+    public bool TakeDamage(float amount, Vector2 sourcePosition)
     {
-        if (Current <= 0f) return;
+        if (blocker != null && blocker.Blocks(sourcePosition))
+        {
+            Blocked?.Invoke();
+            return false;
+        }
+        ApplyDamage(amount);
+        return true;
+    }
+
+    private void ApplyDamage(float amount)
+    {
+        if (Current <= 0f || Invincible) return;
         Current = Mathf.Max(0f, Current - amount);
         Damaged?.Invoke(amount);
         if (Current <= 0f) Died?.Invoke();

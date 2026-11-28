@@ -12,11 +12,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 39794bb2f16ab754ab4e0ce84a964220, type: 3}
   m_Name: Shield
   m_EditorClassIdentifier: Assembly-CSharp::EnemyStats
-  maxHP: 20
-  moveSpeed: 2
-  attackDmg: 5
-  attackRange: 0
-  telegraphTime: 0
+  maxHP: 40
+  moveSpeed: 5
+  attackDmg: 10
+  attackRange: 4
+  telegraphTime: 2
   attackCD: 3
   statusOnHit: 0
   statusDuration: 3

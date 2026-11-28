@@ -11,8 +11,8 @@ GameObject:
   - component: {fileID: 2870548891154207180}
   - component: {fileID: 715257988887567950}
   - component: {fileID: 8669227754594454338}
-  - component: {fileID: 8383922917067982994}
   - component: {fileID: 4798405522755736065}
+  - component: {fileID: 8932204450465263909}
   m_Layer: 0
   m_Name: Projectile
   m_TagString: Untagged
@@ -121,21 +121,6 @@ Rigidbody2D:
   m_SleepingMode: 1
   m_CollisionDetection: 0
   m_Constraints: 0
---- !u!114 &8383922917067982994
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 8957743245058711955}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 813e316b0966a36448d60bcb535a93be, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::Projectile
-  projSpeed: 8
-  Damage: 10
-  lifetime: 3
 --- !u!70 &4798405522755736065
 CapsuleCollider2D:
   m_ObjectHideFlags: 0
@@ -166,10 +151,28 @@ CapsuleCollider2D:
   m_CallbackLayers:
     serializedVersion: 2
     m_Bits: 4294967295
-  m_IsTrigger: 0
+  m_IsTrigger: 1
   m_UsedByEffector: 0
   m_CompositeOperation: 0
   m_CompositeOrder: 0
   m_Offset: {x: 0, y: 0}
   m_Size: {x: 1, y: 1}
   m_Direction: 0
+--- !u!114 &8932204450465263909
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8957743245058711955}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 813e316b0966a36448d60bcb535a93be, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Projectile
+  projSpeed: 8
+  Damage: 10
+  lifetime: 3
+  hitLayers:
+    serializedVersion: 2
+    m_Bits: 192

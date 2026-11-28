@@ -65,6 +65,7 @@ public class WarlockEnemy : EnemyBase
         if (sr != null) sr.color = projectileColor;
 
         p.Configure(data.attackDmg, data.statusOnHit, data.statusDuration, data.statusStrength);
+        p.SetOwner(transform);
         p.fireProj(direction);
     }
 

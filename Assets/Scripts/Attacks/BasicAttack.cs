@@ -29,6 +29,7 @@ public class NewMonoBehaviourScript : MonoBehaviour, ICooldown
         Vector2 direction = mouseWorld - origin;
 
         Projectile p = Instantiate(projectilePrefab, origin, Quaternion.identity);
+        p.SetOwner(transform);
         p.fireProj(direction);
 
         nextFireTime = Time.time + cooldown;

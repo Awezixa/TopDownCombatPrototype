@@ -52,7 +52,7 @@ public class UltimateAttack : MonoBehaviour, ICooldown
             Health h = hit.GetComponentInParent<Health>();
             if (h == null || !alreadyHit.Add(h)) continue;
 
-            h.TakeDamage(damage);
+            if (!h.TakeDamage(damage, point)) continue;   // blocked by a shield: no damage, burn or blind
             if (h.Current <= 0f) continue;
 
             // execute

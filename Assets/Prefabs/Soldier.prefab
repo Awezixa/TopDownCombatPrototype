@@ -10,7 +10,7 @@ GameObject:
   m_Component:
   - component: {fileID: 863593917504257524}
   - component: {fileID: 6486018539380391196}
-  - component: {fileID: 3249975376371387368}
+  - component: {fileID: 1273599898949100487}
   m_Layer: 0
   m_Name: Soldier
   m_TagString: Untagged
@@ -92,7 +92,7 @@ SpriteRenderer:
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
---- !u!114 &3249975376371387368
+--- !u!114 &1273599898949100487
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}

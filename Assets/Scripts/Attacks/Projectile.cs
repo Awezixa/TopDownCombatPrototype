@@ -1,20 +1,24 @@
 using UnityEngine;
 
+// Generic projectile
 public class Projectile : MonoBehaviour
 {
     [SerializeField] private float projSpeed = 8f;
     [SerializeField] private float Damage = 10f;
     [SerializeField] private float lifetime = 3f;
+    [SerializeField] private LayerMask hitLayers;   // targets + walls
 
-    private StatusEffects statusType = StatusEffects.None;//for if the projectile being fired applied a status effect
-    private float statusDuration, statusStrength; // info for the status effect
+    private StatusEffects statusType = StatusEffects.None;// if warlocks to apply or player
+    private float statusDuration, statusStrength;
     private Rigidbody2D rb;
+    private Transform owner;
+
     private void Awake()
     {
         rb = GetComponent<Rigidbody2D>();
     }
 
-    //helper function to allow different entities to change damage and whether or not status applied
+    //allows the projectile to apply a status effect
     public void Configure(float dmg, StatusEffects type, float duration, float strength)
     {
         Damage = dmg;
@@ -23,33 +27,32 @@ public class Projectile : MonoBehaviour
         statusStrength = strength;
     }
 
-
+    // who fired this, so it can never hit them
+    public void SetOwner(Transform shooter) => owner = shooter;
 
     public void fireProj(Vector2 Dir)
     {
         Dir.Normalize();
-        transform.right = Dir; //make projectile face where is being shot
+        transform.right = Dir;
         rb.linearVelocity = Dir * projSpeed;
         Destroy(gameObject, lifetime);
     }
 
     private void OnTriggerEnter2D(Collider2D collision)
     {
-        //add damage stuff here and destroy the object when makes collision
+        // never hit the shooter 
+        if (owner != null && collision.transform.IsChildOf(owner)) return;
 
-        collision.GetComponentInParent<IDamageable>()?.TakeDamage(Damage);
-        if (statusType != StatusEffects.None)
+        // ignore anything not on hitLayers 
+        if ((hitLayers.value & (1 << collision.gameObject.layer)) == 0) return;
+
+        Health h = collision.GetComponentInParent<Health>();
+        bool damaged = h != null && h.TakeDamage(Damage, transform.position);
+
+        // a blocked shot applies no status either
+        if (damaged && statusType != StatusEffects.None)
             collision.GetComponentInParent<StatusEffectHandler>()?.Apply(statusType, statusDuration, statusStrength);
 
         Destroy(gameObject);
-
     }
-
-
-
-
-
-
-
-
 }

@@ -16,7 +16,8 @@ GameObject:
   - component: {fileID: 6580347025331504840}
   - component: {fileID: 2284079759102843795}
   - component: {fileID: 5577620138101472891}
-  m_Layer: 0
+  - component: {fileID: 8791236071959608877}
+  m_Layer: 6
   m_Name: Mage
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -110,7 +111,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::WarlockEnemy
   data: {fileID: 11400000, guid: 5987778f7ab4e3343a643486353565b1, type: 2}
-  projectilePrefab: {fileID: 8383922917067982994, guid: cf0c27de15502f448aaf43c7f59a1ff8, type: 3}
+  projectilePrefab: {fileID: 4753904390752384433, guid: 96386c48fe7961f42b2afb4e83d5f502, type: 3}
   projectileColor: {r: 1, g: 0, b: 0, a: 1}
   telegraphLine: {fileID: 6580347025331504840}
   state: 0
@@ -251,7 +252,7 @@ LineRenderer:
     colorGradient:
       serializedVersion: 2
       key0: {r: 0.9924528, g: 0.018301068, b: 0, a: 1}
-      key1: {r: 1, g: 1, b: 1, a: 0.39215687}
+      key1: {r: 0.9924528, g: 0.018301068, b: 0, a: 0.39215687}
       key2: {r: 0, g: 0, b: 0, a: 0}
       key3: {r: 0, g: 0, b: 0, a: 0}
       key4: {r: 0, g: 0, b: 0, a: 0}
@@ -314,3 +315,18 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::StatusEffectHandler
   sprite: {fileID: 0}
+--- !u!114 &8791236071959608877
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2861401354153615114}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c235e2fd08dde364e81372de8dc2569c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::HealthBarSpawner
+  barPrefab: {fileID: 5439322865339168549, guid: 01230a157709c834987880534cc810e9, type: 3}
+  offset: {x: 0, y: 1, z: 0}
+  fillColor: {r: 1, g: 0, b: 0, a: 1}
