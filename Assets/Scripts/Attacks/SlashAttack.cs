@@ -14,7 +14,7 @@ public class SlashAttack : MonoBehaviour, ICooldown
     [SerializeField] private float damage = 6f;
     [SerializeField] private float cooldown = 0.7f;
     [SerializeField] private LayerMask enemyLayers;
-
+    [SerializeField] private ElementType attackType;
     private float nextUseTime;
     private bool swinging;
 

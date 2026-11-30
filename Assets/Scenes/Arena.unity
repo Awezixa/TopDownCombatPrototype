@@ -198,6 +198,7 @@ MonoBehaviour:
   target: {fileID: 0}
   followTarget: 0
   offset: {x: 0, y: 1, z: 0}
+  slider: {fileID: 0}
 --- !u!4 &52030090
 Transform:
   m_ObjectHideFlags: 0
@@ -315,7 +316,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 164041899}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: SwordPivot
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -348,6 +349,7 @@ GameObject:
   m_Component:
   - component: {fileID: 288948351}
   - component: {fileID: 288948352}
+  - component: {fileID: 288948353}
   m_Layer: 0
   m_Name: GameManager
   m_TagString: Untagged
@@ -388,6 +390,19 @@ MonoBehaviour:
   spawnPoint: {fileID: 1664536237}
   spacing: 5
   slotCount: 5
+--- !u!114 &288948353
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 288948350}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1dffa6853647e2b4095d4ea496ad689b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::TestMode
+  playerHealth: {fileID: 783811031}
 --- !u!1 &448209710
 GameObject:
   m_ObjectHideFlags: 0
@@ -1149,7 +1164,8 @@ GameObject:
   - component: {fileID: 783811033}
   - component: {fileID: 783811034}
   - component: {fileID: 783811035}
-  m_Layer: 0
+  - component: {fileID: 783811036}
+  m_Layer: 3
   m_Name: Player
   m_TagString: Player
   m_Icon: {fileID: 0}
@@ -1266,6 +1282,7 @@ MonoBehaviour:
   projectilePrefab: {fileID: 8932204450465263909, guid: cf0c27de15502f448aaf43c7f59a1ff8, type: 3}
   firePoint: {fileID: 1047905373}
   cooldown: 1
+  projectileColor: {r: 0.6, g: 0.2, b: 0.9, a: 1}
 --- !u!50 &783811030
 Rigidbody2D:
   serializedVersion: 5
@@ -1292,7 +1309,7 @@ Rigidbody2D:
   m_Interpolate: 0
   m_SleepingMode: 1
   m_CollisionDetection: 0
-  m_Constraints: 0
+  m_Constraints: 4
 --- !u!114 &783811031
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1318,6 +1335,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1538e01a1eafe1b47bc99259546dbef4, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PLayerHealth
+  maxHP: 100
 --- !u!114 &783811033
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1380,6 +1398,42 @@ MonoBehaviour:
   enemyLayers:
     serializedVersion: 2
     m_Bits: 0
+--- !u!58 &783811036
+CircleCollider2D:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 783811023}
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Density: 1
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_ForceSendLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ForceReceiveLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ContactCaptureLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_CallbackLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_IsTrigger: 0
+  m_UsedByEffector: 0
+  m_CompositeOperation: 0
+  m_CompositeOrder: 0
+  m_Offset: {x: 0, y: 0}
+  m_Radius: 0.5625
 --- !u!1 &932790558
 GameObject:
   m_ObjectHideFlags: 0
@@ -1602,7 +1656,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1047905373}
   - component: {fileID: 1047905374}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Staff
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -2324,7 +2378,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1575279017}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: StaffRotation
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -3596,7 +3650,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1800038143}
   - component: {fileID: 1800038144}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Sword
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -3687,6 +3741,7 @@ GameObject:
   m_Component:
   - component: {fileID: 2038706667}
   - component: {fileID: 2038706668}
+  - component: {fileID: 2038706669}
   m_Layer: 5
   m_Name: HP
   m_TagString: Untagged
@@ -3755,7 +3810,7 @@ MonoBehaviour:
     m_PressedTrigger: Pressed
     m_SelectedTrigger: Selected
     m_DisabledTrigger: Disabled
-  m_Interactable: 1
+  m_Interactable: 0
   m_TargetGraphic: {fileID: 1717442018}
   m_FillRect: {fileID: 1611621911}
   m_HandleRect: {fileID: 1717442017}
@@ -3767,6 +3822,23 @@ MonoBehaviour:
   m_OnValueChanged:
     m_PersistentCalls:
       m_Calls: []
+--- !u!114 &2038706669
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2038706666}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 115ed94cbff03de499acc0bd898095ac, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::HealthBar
+  fill: {fileID: 0}
+  target: {fileID: 783811031}
+  followTarget: 0
+  offset: {x: 0, y: 1, z: 0}
+  slider: {fileID: 2038706668}
 --- !u!1 &2080230862
 GameObject:
   m_ObjectHideFlags: 0

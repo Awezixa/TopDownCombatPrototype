@@ -1,16 +1,20 @@
 using UnityEngine;
+using UnityEngine.SceneManagement;
 
-public class PLayerHealth : MonoBehaviour
+[RequireComponent(typeof(Health))]
+public class PlayerHealth : MonoBehaviour
 {
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
+    [SerializeField] private float maxHP = 100f;
+
+    private void Awake()
     {
-        
+        Health h = GetComponent<Health>();
+        h.Init(maxHP);
+        h.Died += OnDied;
     }
 
-    // Update is called once per frame
-    void Update()
+    private void OnDied()
     {
-        
+        SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
     }
 }

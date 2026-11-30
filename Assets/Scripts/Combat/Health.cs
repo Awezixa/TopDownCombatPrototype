@@ -19,15 +19,19 @@ public class Health : MonoBehaviour, IDamageable
     public float Current { get; private set; }
     public float execute => Max > 0f ? Current / Max : 0f;
     public bool Invincible;   // cheat for player
+    public ElementType Type = ElementType.Normal;
 
     public event Action<float> Damaged;
+    public event Action<float, float> Hit;
     public event Action Blocked;
     public event Action Died;
 
     private IDamageBlocker blocker;
 
     private void Awake() => blocker = GetComponent<IDamageBlocker>();
-    public void TakeDamage(float amount) => ApplyDamage(amount);
+
+    //
+    public void TakeDamage(float amount) => ApplyDamage(amount, 1f);
 
     public void Init(float max)
     {
@@ -35,23 +39,35 @@ public class Health : MonoBehaviour, IDamageable
         Current = max;
     }
 
-    // Directional damage.Returns false if it was blocked
-    public bool TakeDamage(float amount, Vector2 sourcePosition)
+    //shortened attack call, basically points in direction player facing or where mouse is
+    public bool TakeDamage(float amount, Vector2 sourcePosition) => TakeDamage(amount, sourcePosition, ElementType.None);
+
+    // Directional + typed damage. Returns false if it was blocked.
+    public bool TakeDamage(float amount, Vector2 sourcePosition, ElementType attackType)
     {
         if (blocker != null && blocker.Blocks(sourcePosition))
         {
             Blocked?.Invoke();
             return false;
         }
-        ApplyDamage(amount);
+        float mult = TypeChart.Get(attackType, Type);
+        ApplyDamage(amount * mult, mult);
         return true;
     }
 
-    private void ApplyDamage(float amount)
+    // Typed damage with no direction 
+    public void TakeTypedDamage(float amount, ElementType attackType)
+    {
+        float mult = TypeChart.Get(attackType, Type);//checking type chart to know what to multiply to apply damage correctly
+        ApplyDamage(amount * mult, mult);
+    }
+
+    private void ApplyDamage(float amount, float mult)
     {
         if (Current <= 0f || Invincible) return;
         Current = Mathf.Max(0f, Current - amount);
         Damaged?.Invoke(amount);
+        Hit?.Invoke(amount, mult);
         if (Current <= 0f) Died?.Invoke();
     }
 }

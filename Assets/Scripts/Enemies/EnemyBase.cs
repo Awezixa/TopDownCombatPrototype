@@ -17,6 +17,7 @@ public abstract class EnemyBase : MonoBehaviour
         health = GetComponent<Health>();
         status = GetComponent<StatusEffectHandler>();
         health.Init(data.maxHP);
+        health.Type = data.type; //give enemies their type to help deal with damage calculations later
         health.Died += OnDied;
     }
 

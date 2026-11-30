@@ -5,7 +5,8 @@ public class NewMonoBehaviourScript : MonoBehaviour, ICooldown
     [SerializeField] private Projectile projectilePrefab;
     [SerializeField] private Transform firePoint;
     [SerializeField] private float cooldown = 1f;
-
+    [SerializeField] private Color projectileColor = new Color(0.6f, 0.2f, 0.9f);
+    [SerializeField] private ElementType attackType;
 
     private float nextFireTime;
     public bool IsReady => Time.time >= nextFireTime;
@@ -29,6 +30,8 @@ public class NewMonoBehaviourScript : MonoBehaviour, ICooldown
         Vector2 direction = mouseWorld - origin;
 
         Projectile p = Instantiate(projectilePrefab, origin, Quaternion.identity);
+        SpriteRenderer sr = p.GetComponentInChildren<SpriteRenderer>();
+        if (sr != null) sr.color = projectileColor;
         p.SetOwner(transform);
         p.fireProj(direction);
 

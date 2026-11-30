@@ -9,6 +9,7 @@ public class EnemyStats : ScriptableObject
     //general info
     public float maxHP = 20f;
     public float moveSpeed = 2f;
+    public ElementType type = ElementType.Normal;
 
     //attack stats
     public float attackDmg = 5f;

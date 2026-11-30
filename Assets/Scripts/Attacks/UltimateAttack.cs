@@ -18,6 +18,8 @@ public class UltimateAttack : MonoBehaviour, ICooldown
     [Range(0f, 1f)]
     [SerializeField] private float executeThreshold = 0.25f;   // 0 = no execute
     [SerializeField] private LayerMask enemyLayers;
+    [SerializeField] private ElementType attackType;
+
 
     private float nextUseTime;
 

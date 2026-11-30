@@ -14,6 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::EnemyStats
   maxHP: 20
   moveSpeed: 0
+  type: 3
   attackDmg: 8
   attackRange: 4
   telegraphTime: 2
