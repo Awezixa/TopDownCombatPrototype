@@ -54,7 +54,8 @@ public class UltimateAttack : MonoBehaviour, ICooldown
             Health h = hit.GetComponentInParent<Health>();
             if (h == null || !alreadyHit.Add(h)) continue;
 
-            if (!h.TakeDamage(damage, point)) continue;   // blocked by a shield: no damage, burn or blind
+            if (!h.TakeDamage(damage, point, attackType)) continue;
+
             if (h.Current <= 0f) continue;
 
             // execute
@@ -67,7 +68,7 @@ public class UltimateAttack : MonoBehaviour, ICooldown
             StatusEffectHandler s = h.GetComponent<StatusEffectHandler>();
             if (s != null)
             {
-                s.Apply(StatusEffects.Burn, burnDuration, burnDps);
+                s.Apply(StatusEffects.Burn, burnDuration, burnDps, attackType);   // burn goes through the chart too
                 s.Apply(StatusEffects.Blind, blindDuration, 1f);
             }
         }

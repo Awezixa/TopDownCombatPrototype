@@ -9,10 +9,13 @@ public class Projectile : MonoBehaviour
     [SerializeField] private LayerMask hitLayers;   // targets + walls
 
     private StatusEffects statusType = StatusEffects.None;// if warlocks to apply or player
+    private ElementType attackType = ElementType.None;
     private float statusDuration, statusStrength;
     private Rigidbody2D rb;
     private Transform owner;
 
+
+    public void SetType(ElementType t) => attackType = t;
     private void Awake()
     {
         rb = GetComponent<Rigidbody2D>();
@@ -40,6 +43,7 @@ public class Projectile : MonoBehaviour
 
     private void OnTriggerEnter2D(Collider2D collision)
     {
+
         // never hit the shooter 
         if (owner != null && collision.transform.IsChildOf(owner)) return;
 
@@ -47,7 +51,7 @@ public class Projectile : MonoBehaviour
         if ((hitLayers.value & (1 << collision.gameObject.layer)) == 0) return;
 
         Health h = collision.GetComponentInParent<Health>();
-        bool damaged = h != null && h.TakeDamage(Damage, transform.position);
+        bool damaged = h != null && h.TakeDamage(Damage, transform.position, attackType);//adapt projectile damage to type its given
 
         // a blocked shot applies no status either
         if (damaged && statusType != StatusEffects.None)

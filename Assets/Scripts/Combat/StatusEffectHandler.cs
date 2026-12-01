@@ -9,6 +9,7 @@ public class StatusEffectHandler : MonoBehaviour
     private Health health;
     private float burnTimer, burnDps, burnTick;
     private float blindTimer;
+    private ElementType burnType = ElementType.None;
 
     public bool IsBlinded => blindTimer > 0f;
     public bool IsBurning => burnTimer > 0f;
@@ -19,15 +20,16 @@ public class StatusEffectHandler : MonoBehaviour
         if (sprite == null) sprite = GetComponentInChildren<SpriteRenderer>();
     }
 
-    public void Apply(StatusEffects type, float duration, float strength)
+    // element is optional, therefore attacks can still work with 3 arguments and apply damage
+    public void Apply(StatusEffects type, float duration, float strength, ElementType element = ElementType.None)
     {
-        // if add more effects can add and add what does and for how long
         switch (type)
         {
             case StatusEffects.Burn:
                 if (burnTimer <= 0f) burnTick = TickInterval;
                 burnTimer = duration;
                 burnDps = strength;
+                burnType = element;
                 break;
             case StatusEffects.Blind:
                 blindTimer = duration;
@@ -44,7 +46,7 @@ public class StatusEffectHandler : MonoBehaviour
             if (burnTick <= 0f)
             {
                 burnTick += TickInterval;
-                health.TakeDamage(burnDps * TickInterval);
+                health.TakeTypedDamage(burnDps * TickInterval, burnType);
             }
         }
         if (blindTimer > 0f) blindTimer -= Time.deltaTime;

@@ -1,6 +1,6 @@
 using UnityEngine;
 
-public class NewMonoBehaviourScript : MonoBehaviour, ICooldown
+public class ProjectileAttack : MonoBehaviour, ICooldown
 {
     [SerializeField] private Projectile projectilePrefab;
     [SerializeField] private Transform firePoint;
@@ -31,6 +31,7 @@ public class NewMonoBehaviourScript : MonoBehaviour, ICooldown
 
         Projectile p = Instantiate(projectilePrefab, origin, Quaternion.identity);
         SpriteRenderer sr = p.GetComponentInChildren<SpriteRenderer>();
+        p.SetType(attackType);
         if (sr != null) sr.color = projectileColor;
         p.SetOwner(transform);
         p.fireProj(direction);

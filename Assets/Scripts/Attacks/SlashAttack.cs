@@ -78,7 +78,7 @@ public class SlashAttack : MonoBehaviour, ICooldown
             if (Vector2.Angle(bladeDir, toTarget) > bladeWidth * 0.5f) continue;//checking if the blade hits the object or not
 
             alreadyHit.Add(h);
-            h.TakeDamage(damage, origin);       // directional overload, so a shield can block it
+            h.TakeDamage(damage, origin, attackType);
         }
     }
 
