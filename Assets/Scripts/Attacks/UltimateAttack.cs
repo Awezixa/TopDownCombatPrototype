@@ -5,10 +5,8 @@ public class UltimateAttack : MonoBehaviour, ICooldown
 {
     [SerializeField] private UltimateBomb bombPrefab;
     [SerializeField] private Transform throwPoint;
-    //[SerializeField] private KeyCode key = KeyCode.Q;
     [SerializeField] private float cooldown = 20f;
     [SerializeField] private float maxThrowRange = 8f;
-    //[SerializeField] private GameObject explosionVfx;
 
     [SerializeField] private float radius = 2.5f;//explosion radius
     [SerializeField] private float damage = 15f;
@@ -19,6 +17,12 @@ public class UltimateAttack : MonoBehaviour, ICooldown
     [SerializeField] private float executeThreshold = 0.25f;   // 0 = no execute
     [SerializeField] private LayerMask enemyLayers;
     [SerializeField] private ElementType attackType;
+
+    //for splash zone of bomb landing
+    [SerializeField] private Sprite circleSprite;      // any filled circle sprite
+    [SerializeField] private float zoneDuration = 4f;
+    [SerializeField] private Color zoneColor = new Color(0.5f, 0.1f, 0.7f, 0.45f);
+
 
 
     private float nextUseTime;
@@ -73,12 +77,8 @@ public class UltimateAttack : MonoBehaviour, ICooldown
             }
         }
 
-        //if (explosionVfx != null)
-        //{
-        //    GameObject fx = Instantiate(explosionVfx, point, Quaternion.identity);
-        //    fx.transform.localScale = Vector3.one * radius * 2f;
-        //    Destroy(fx, 1f);
-        //}
+        if (circleSprite != null)
+            GroundZone.Spawn(point, radius, zoneDuration, zoneColor, circleSprite);
     }
 
     private void OnDrawGizmosSelected()

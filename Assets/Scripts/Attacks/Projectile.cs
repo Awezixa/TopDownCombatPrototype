@@ -22,9 +22,8 @@ public class Projectile : MonoBehaviour
     }
 
     //allows the projectile to apply a status effect
-    public void Configure(float dmg, StatusEffects type, float duration, float strength)
+    public void SetStatus(StatusEffects type, float duration, float strength)
     {
-        Damage = dmg;
         statusType = type;
         statusDuration = duration;
         statusStrength = strength;

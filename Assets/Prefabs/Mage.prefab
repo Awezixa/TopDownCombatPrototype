@@ -112,9 +112,12 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::WarlockEnemy
   data: {fileID: 11400000, guid: 5987778f7ab4e3343a643486353565b1, type: 2}
   projectilePrefab: {fileID: 4753904390752384433, guid: 96386c48fe7961f42b2afb4e83d5f502, type: 3}
-  projectileColor: {r: 1, g: 0, b: 0, a: 1}
+  projectileColor: {r: 1, g: 0, b: 0.76631117, a: 1}
   telegraphLine: {fileID: 6580347025331504840}
   state: 0
+  burstCount: 3
+  burstDelay: 0.15
+  spreadAngle: 0
 --- !u!50 &4936381077074293509
 Rigidbody2D:
   serializedVersion: 5
@@ -302,6 +305,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Health
   Invincible: 0
+  Type: 3
 --- !u!114 &5577620138101472891
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -315,6 +319,13 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::StatusEffectHandler
   sprite: {fileID: 0}
+  burnIcon: {fileID: 10913, guid: 0000000000000000f000000000000000, type: 0}
+  blindIcon: {fileID: 0}
+  iconOffset: {x: 0, y: 1.5, z: 0}
+  iconSize: 0.5
+  iconSpacing: 0.55
+  burnColor: {r: 1, g: 0.45, b: 0.1, a: 1}
+  blindColor: {r: 0.35, g: 0.35, b: 0.55, a: 1}
 --- !u!114 &8791236071959608877
 MonoBehaviour:
   m_ObjectHideFlags: 0

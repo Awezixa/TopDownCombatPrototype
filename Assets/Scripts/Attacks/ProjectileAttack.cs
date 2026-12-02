@@ -7,6 +7,7 @@ public class ProjectileAttack : MonoBehaviour, ICooldown
     [SerializeField] private float cooldown = 1f;
     [SerializeField] private Color projectileColor = new Color(0.6f, 0.2f, 0.9f);
     [SerializeField] private ElementType attackType;
+    [SerializeField] private float blindDuration = 2f;
 
     private float nextFireTime;
     public bool IsReady => Time.time >= nextFireTime;
@@ -33,6 +34,7 @@ public class ProjectileAttack : MonoBehaviour, ICooldown
         SpriteRenderer sr = p.GetComponentInChildren<SpriteRenderer>();
         p.SetType(attackType);
         if (sr != null) sr.color = projectileColor;
+        p.SetStatus(StatusEffects.Blind, blindDuration, 1f);//apply blinding status effect
         p.SetOwner(transform);
         p.fireProj(direction);
 

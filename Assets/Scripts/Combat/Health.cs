@@ -70,4 +70,15 @@ public class Health : MonoBehaviour, IDamageable
         Hit?.Invoke(amount, mult);
         if (Current <= 0f) Died?.Invoke();
     }
+
+    // refills health
+    public void RestoreFull()
+    {
+        if (Current <= 0f) return;
+        Current = Max;
+    }
+
+
+
+
 }
