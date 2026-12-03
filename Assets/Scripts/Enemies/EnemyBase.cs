@@ -10,6 +10,9 @@ public abstract class EnemyBase : MonoBehaviour
     protected StatusEffectHandler status;
     protected Transform player;
 
+
+    protected AudioManager audioManager;
+
     protected virtual void Awake()
     {
         //set up and establish individual enemies health, effects and whether are dead or not
@@ -19,6 +22,9 @@ public abstract class EnemyBase : MonoBehaviour
         health.Init(data.maxHP);
         health.Type = data.type; //give enemies their type to help deal with damage calculations later
         health.Died += OnDied;
+
+        GameObject a = GameObject.FindGameObjectWithTag("Audio");
+        if (a != null) audioManager = a.GetComponent<AudioManager>();
     }
 
     protected virtual void Start()
@@ -33,5 +39,10 @@ public abstract class EnemyBase : MonoBehaviour
         target.GetComponent<StatusEffectHandler>()?.Apply(data.statusOnHit, data.statusDuration, data.statusStrength);
     }
 
-    protected virtual void OnDied() => Destroy(gameObject);
+
+    protected virtual void OnDied()
+    {
+        audioManager?.PlaySFX(audioManager.death);
+        Destroy(gameObject);
+    }
 }

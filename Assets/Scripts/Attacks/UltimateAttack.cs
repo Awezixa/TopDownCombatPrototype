@@ -31,9 +31,21 @@ public class UltimateAttack : MonoBehaviour, ICooldown
     public float CooldownNormalized => Mathf.Clamp01((nextUseTime - Time.time) / cooldown);
     public float RemainingTime => Mathf.Max(0f, nextUseTime - Time.time);
 
+    AudioManager audioManager;
+
+    private void Awake()
+    {
+        audioManager = GameObject.FindGameObjectWithTag("Audio").GetComponent<AudioManager>();
+    }
+
+
+
     private void Update()
     {
-        if (Input.GetKeyDown(KeyCode.E) && IsReady) Throw();
+        if (Input.GetKeyDown(KeyCode.E) && IsReady) {
+            Throw();
+            audioManager.PlaySFX(audioManager.UltimateAttack);
+        }
     }
 
     private void Throw()

@@ -14,6 +14,14 @@ public class ProjectileAttack : MonoBehaviour, ICooldown
     public float CooldownNormalized => Mathf.Clamp01((nextFireTime - Time.time) / cooldown);
     public float RemainingTime => Mathf.Max(0f, nextFireTime - Time.time);
 
+    AudioManager audioManager;
+
+    private void Awake()
+    {
+        audioManager = GameObject.FindGameObjectWithTag("Audio").GetComponent<AudioManager>();
+    }
+
+
 
 
     private void Update()
@@ -21,6 +29,7 @@ public class ProjectileAttack : MonoBehaviour, ICooldown
         if (Input.GetKeyDown(KeyCode.Q) && IsReady)
         {
             shoot();
+            audioManager.PlaySFX(audioManager.projectile);
         }
     }
 

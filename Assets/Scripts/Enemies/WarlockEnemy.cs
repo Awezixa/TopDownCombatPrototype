@@ -16,6 +16,7 @@ public class WarlockEnemy : EnemyBase
     private Vector2 lockedTarget;
     private float stateStart;
 
+
     private float TimeInState => Time.time - stateStart;
     private void SetState(State s) { state = s; stateStart = Time.time; }
 
@@ -24,6 +25,8 @@ public class WarlockEnemy : EnemyBase
         base.Start();
         if (telegraphLine != null) telegraphLine.enabled = false;
     }
+
+    
 
     private void Update()
     {
@@ -47,6 +50,7 @@ public class WarlockEnemy : EnemyBase
                 if (TimeInState >= data.telegraphTime)
                 {
                     Shoot();
+                    //audioManager.PlaySFX(audioManager.projectile);
                     ShowTelegraph(false);
                     SetState(State.Recover);
                 }
@@ -79,7 +83,8 @@ public class WarlockEnemy : EnemyBase
 
             //instantiation of the projectile
             Projectile p = Instantiate(projectilePrefab, origin, Quaternion.identity);
-
+            audioManager?.PlaySFX(audioManager.projectile);
+            audioManager.PlaySFX(audioManager.projectile);
             SpriteRenderer sr = p.GetComponentInChildren<SpriteRenderer>();
             if (sr != null) sr.color = projectileColor;
 

@@ -89,6 +89,7 @@ public class SoldierEnemy : EnemyBase
         if (inRange && inArc) HitTarget(player.gameObject);   // no status: leave Status On Hit as None in the asset
 
         StartCoroutine(SwingSword(slashDir, slashFlashTime));
+        audioManager?.PlaySFX(audioManager.slashAttack);
         ShowTelegraph(true, Color.darkRed);   // white flash = the slash 
         SetState(State.Recover);
     }

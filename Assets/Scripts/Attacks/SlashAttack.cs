@@ -22,6 +22,15 @@ public class SlashAttack : MonoBehaviour, ICooldown
     public float CooldownNormalized => Mathf.Clamp01((nextUseTime - Time.time) / cooldown);
     public float RemainingTime => Mathf.Max(0f, nextUseTime - Time.time);
 
+    AudioManager audioManager;
+
+    private void Awake()
+    {
+        audioManager = GameObject.FindGameObjectWithTag("Audio").GetComponent<AudioManager>();
+    }
+
+
+
     private void Start()
     {
         if (swordVisual != null) swordVisual.SetActive(false);
@@ -34,6 +43,7 @@ public class SlashAttack : MonoBehaviour, ICooldown
         {
             nextUseTime = Time.time + cooldown;
             StartCoroutine(Swing());
+            audioManager.PlaySFX(audioManager.slashAttack);
         }
     }
 

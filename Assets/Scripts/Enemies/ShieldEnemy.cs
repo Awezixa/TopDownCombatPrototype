@@ -108,6 +108,7 @@ public class ShieldEnemy : EnemyBase, IDamageBlocker
         if (wall.collider != null) { EndCharge(); return; }
 
         //transformation of charging towards player
+        audioManager?.PlaySFX(audioManager.chargeAttack);
         transform.position += (Vector3)(chargeDir * step);
         travelled += step;
 

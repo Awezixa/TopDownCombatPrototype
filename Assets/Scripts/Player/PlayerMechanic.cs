@@ -15,6 +15,13 @@ public class PlayerMechanic : MonoBehaviour, ICooldown
 
     private Rigidbody2D rb;
 
+    AudioManager audioManager;
+
+    private void Awake()
+    {
+        audioManager = GameObject.FindGameObjectWithTag("Audio").GetComponent<AudioManager>();
+    }
+
     private void Start()
     {
         rb = GetComponent<Rigidbody2D>();
@@ -25,6 +32,7 @@ public class PlayerMechanic : MonoBehaviour, ICooldown
         if (Input.GetKeyDown(KeyCode.T))
         {
             Teleport();
+            audioManager.PlaySFX(audioManager.Teleport);
         }
     }
 
