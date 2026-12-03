@@ -1867,7 +1867,7 @@ MonoBehaviour:
   cooldown: 2
   enemyLayers:
     serializedVersion: 2
-    m_Bits: 0
+    m_Bits: 64
   attackType: 1
 --- !u!58 &783811036
 CircleCollider2D:
