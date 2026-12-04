@@ -3,8 +3,8 @@
 Student: [Xavier Dos Santos, 20250576]
 Unity version: [6.3.23]
 Raffled Type: [Dark] | Raffled Mechanic: [Teleport]
-Video: [link or Video/filename.mp4]
-Video chapters: Attacks 00:00 · Enemies mm:ss · Mechanic mm:ss · Code mm:ss
+Video: [2DGP_EX_DosSantos.mp4]
+Video chapters: Attacks 00:10 · Enemies 01:28 · Mechanic 03:08 · Code 03:32
 
 **How to play / test**
 - Build: Build/<name>.exe | Editor: Assets/_Project/Scenes/Arena.unity
