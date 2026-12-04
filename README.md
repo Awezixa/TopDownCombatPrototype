@@ -52,6 +52,8 @@ AI usage:
 - Data Creation (walkthrough and explanation of how to create data and how it works)
 - UI functionality - player UI
 - Folder organization - what should be put where
+- math functions and configurations
+
 
 Other Assets
 - Flash icon for TP mechanic taken from : https://leagueoflegends.fandom.com/wiki/Category:High_definition_summoner_spell_icons
