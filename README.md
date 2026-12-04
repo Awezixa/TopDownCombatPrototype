@@ -40,6 +40,7 @@ to beat it |
 - The blind status effect can be overridden by the burn effect
 - Audio is delayed by a second
 - The shield attack sound is very loud
+- Player can use mechanic to get out of map/ world bounds
 
 **Third-party assets and AI use**
 - [Kenney_tiny-dungeon, Kenny_sc-fi-sounds, Kenny_rpg-audio, Claude AI for assisted programming and debugging of code]
